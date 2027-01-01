@@ -33,6 +33,17 @@ p.cal.legend span, a.icon-edit > span {
   }
 }
 
+/***** Administration menu *****/
+#admin-menu a.icon:has(> .icon-svg) {
+  padding-left: 0;
+}
+
+/***** Sort links *****/
+// Redmine puts an SVG without an icon in the links of the unsorted columns
+th a > .icon-svg:has(> use[href$="#icon--"]) {
+  display: none;
+}
+
 /***** Context menu *****/
 #context-menu a.icon:has(> .icon-svg) {
   margin-left: 0 !important;
@@ -72,6 +83,11 @@ span[role="img"].avatar {
   letter-spacing: 0;
   line-height: 1;
   user-select: none;
+}
+// Default for the other sizes, `:where()` keeps it weaker than the sizes below
+:where(span[role="img"].avatar) {
+  width: 1.6em;
+  height: 1.6em;
 }
 @each $size in 13, 16, 22, 24, 40, 50 {
   .avatar.s#{$size} {

@@ -1007,6 +1007,10 @@
     stroke: $color_gray_dark;
   }
 
+  #admin-menu a.icon:has(> .icon-svg) {
+    padding: .3em !important;
+  }
+
   div#filters-table {
     width: 100%;
     max-width: 100%;
