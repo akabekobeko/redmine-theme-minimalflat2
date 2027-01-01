@@ -1,6 +1,6 @@
 # minimalflat2
 
-![Redmine](https://img.shields.io/badge/Redmine-5.0.2-brightgreen)
+![Redmine](https://img.shields.io/badge/Redmine-6.1.7-brightgreen)
 
 Minimal and flat design theme for Redmine.
 
@@ -30,7 +30,7 @@ Minimal and flat design theme for Redmine.
 ## Installation
 
 1. Download zip file from [release page](https://github.com/akabekobeko/redmine-theme-minimalflat2/releases)
-2. Extract zip file, and move to `public/themes/minimalflat` at Redmine directory
+2. Extract zip file, and move to `themes/minimalflat2` at Redmine directory (`public/themes/minimalflat2` for Redmine 5.x or earlier)
 3. Open Redmine page, and go to **Administration > Settings > Display**
 4. Enable the **minimalflat2** from **Theme**, and **save** settings
 

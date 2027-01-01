@@ -18,7 +18,8 @@
 
     $('.projects.root > li.root > div.root, .projects.root > li.root > ul.projects li.child div.child').each(function () {
       var area = $(this)
-      $(this).children('a.project').wrap('<div class="header">')
+      // The project icons are outside of the link in Redmine 6.0 or later
+      $(this).children('a.project, span.my-project, span.icon-bookmarked-project').wrapAll('<div class="header">')
       $(this).children('.header').each(function () {
         // Add expander
         if (area.next().is('ul.projects')) {

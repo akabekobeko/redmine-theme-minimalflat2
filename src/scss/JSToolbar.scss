@@ -228,6 +228,24 @@
     }
   }
 
+  .jstb_tl {
+    @include jstb_button_style();
+
+    &:hover {
+      opacity: .7;
+    }
+
+    span {
+      @include jstb_button_span_style();
+
+      &:before {
+        @include iconbase();
+        @include icon($icon_check, $color_white);
+        margin-right: 0;
+      }
+    }
+  }
+
   .jstb_bq {
      @include jstb_button_style();
 
@@ -266,6 +284,11 @@
 
   .jstb_pre {
      @include jstb_button_style();
+
+    // Redmine 6.0 or later shows the text instead of the image
+    &:before {
+      content: none;
+    }
 
     &:hover {
       opacity: .7;
