@@ -399,6 +399,69 @@
   @include icon($icon_file_text, $color_green)
 }
 
+// SVG icons (Redmine 6.0 or later)
+// Redmine puts `<svg class="icon-svg">` and `<span class="icon-label">` in the icon elements.
+svg.icon-svg {
+  flex-shrink: 0;
+  fill: none;
+  stroke: $color_gray_dark;
+  stroke-width: 1.5;
+  vertical-align: middle;
+
+  &.icon-svg-filled {
+    fill: $color_gray_dark;
+    stroke: none;
+  }
+
+  @each $size in 12, 14, 16, 18, 20 {
+    &.s#{$size} {
+      width: #{$size}px;
+      height: #{$size}px;
+    }
+  }
+}
+
+.icon:has(> .icon-svg) {
+  padding-left: 0;
+
+  > .icon-svg {
+    margin-right: .2em;
+  }
+}
+
+.icon-only:has(> .icon-svg) {
+  width: auto;
+  padding-left: 0;
+
+  &::after {
+    content: none;
+  }
+
+  > .icon-label {
+    display: none;
+  }
+}
+
+a.icon, a.icon-only {
+  > .icon-svg {
+    stroke: $color_blue;
+  }
+
+  > .icon-svg-filled {
+    fill: $color_blue;
+    stroke: none;
+  }
+
+  &:hover > .icon-svg {
+    stroke: $color_red;
+  }
+
+  &:hover > .icon-svg-filled {
+    fill: $color_red;
+    stroke: none;
+  }
+}
+
 // Override the default icon images padding
 .icon {
   &.icon-add,
@@ -498,6 +561,11 @@
   &.icon-file.application-gzip,
   &.icon-copy-link {
     padding: 0;
+
+    // The icon font is used instead of SVG
+    > .icon-svg {
+      display: none;
+    }
   }
 }
 
@@ -606,6 +674,11 @@
 
     &:after {
       content: "";
+    }
+
+    // The icon font is used instead of SVG
+    > .icon-svg {
+      display: none;
     }
   }
 }

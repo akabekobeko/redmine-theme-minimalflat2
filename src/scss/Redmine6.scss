@@ -1,0 +1,542 @@
+// Styles for the elements added or changed in Redmine 5.1, 6.0 and 6.1
+
+@import "./Variables.scss";
+
+/***** Elements that already have an icon font *****/
+button.tab-left, button.tab-right,
+div.flash, #errorExplanation, .conflict,
+p.cal.legend span, a.icon-edit > span {
+  > .icon-svg {
+    display: none;
+  }
+}
+
+/***** Sidebar *****/
+#sidebar-switch-button {
+  display: block;
+  padding: .2em 0;
+
+  &:hover {
+    background-color: $color_gray_light_b;
+  }
+}
+#main.collapsedsidebar {
+  // Keep the width of the switch button to reopen the sidebar
+  #sidebar {
+    width: 28px;
+    padding: 0;
+    text-align: center;
+  }
+
+  #sidebar-wrapper {
+    display: none;
+  }
+}
+
+/***** Administration menu *****/
+#admin-menu a.icon:has(> .icon-svg) {
+  padding-left: 0;
+}
+
+/***** Sort links *****/
+// Redmine puts an SVG without an icon in the links of the unsorted columns
+th a > .icon-svg:has(> use[href$="#icon--"]) {
+  display: none;
+}
+
+/***** Context menu *****/
+#context-menu a.icon:has(> .icon-svg) {
+  margin-left: 0 !important;
+}
+
+/***** Dropdown *****/
+.drdn-content .quick-search {
+  display: flex;
+  align-items: center;
+
+  > .icon-svg {
+    position: absolute;
+    margin-left: 5px;
+  }
+
+  > .icon-svg ~ .autocomplete {
+    padding-left: 26px;
+
+    &:before {
+      content: none;
+    }
+  }
+}
+
+/***** Avatars *****/
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+span[role="img"].avatar {
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0;
+  line-height: 1;
+  user-select: none;
+}
+// Default for the other sizes, `:where()` keeps it weaker than the sizes below
+:where(span[role="img"].avatar) {
+  width: 1.6em;
+  height: 1.6em;
+}
+@each $size in 13, 16, 22, 24, 40, 50 {
+  .avatar.s#{$size} {
+    width: #{$size}px;
+    height: #{$size}px;
+  }
+  span[role="img"].avatar.s#{$size} {
+    font-size: #{$size * .4}px;
+  }
+}
+@each $index, $color in (
+  0: $color_red,
+  1: $color_orange,
+  2: $color_yellow_dark,
+  3: $color_green_dark,
+  4: $color_viridian_dark,
+  5: $color_blue_dark,
+  6: $color_purple,
+  7: $color_indigo_light
+) {
+  .avatar-color-#{$index} {
+    background-color: $color;
+    color: $color_white;
+  }
+}
+div.issue .avatar-with-child {
+  position: relative;
+  float: left;
+  margin: 0 1em .5em 0;
+
+  > .avatar-child {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    border: 1px solid $color_white;
+  }
+}
+h2 .avatar, h3 .avatar, h4 .avatar,
+#watchers .avatar, #users_for_watcher .avatar, #principals_for_new_member .avatar,
+.gantt_subjects .avatar {
+  margin-right: 4px;
+}
+#activity dt .avatar {
+  margin-right: .5em;
+}
+
+/***** Issue *****/
+#sticky-issue-header {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  align-items: center;
+  margin: 0;
+  padding: .6em 1em;
+  border-width: 0 0 1px 0;
+  border-radius: 0;
+
+  &.is-visible {
+    display: flex;
+  }
+
+  .issue-heading {
+    flex-shrink: 0;
+    margin-right: .5em;
+  }
+
+  .subject {
+    overflow: hidden;
+    font-weight: bold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+// Prevent the anchor target from being hidden behind the sticky header
+.controller-issues.action-show {
+  div.wiki a[name], #history div[id^="note-"], #history div[id^="change-"], #update {
+    scroll-margin-top: 50px;
+  }
+}
+
+/***** Reactions *****/
+div.issue.details, div.message, div.news {
+  > .reaction {
+    float: right;
+    margin-left: 1em;
+    font-size: .9em;
+  }
+}
+.reaction-button {
+  text-decoration: none;
+
+  .icon-label {
+    font-weight: bold;
+  }
+
+  &.has-reactions .icon-svg {
+    stroke-width: 2;
+  }
+
+  &.readonly {
+    color: $color_gray;
+    cursor: default;
+
+    .icon-svg {
+      stroke: $color_gray;
+    }
+  }
+}
+
+/***** Members *****/
+tr.member td.name > .icon {
+  padding-left: 0;
+
+  &:before {
+    @include iconbase();
+    @include icon($icon_user, $color_green);
+  }
+
+  &:has(> .icon-svg):before {
+    content: $icon_group;
+  }
+
+  > .icon-svg {
+    display: none;
+  }
+}
+
+/***** Journals *****/
+.journals {
+  h4.journal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0;
+    padding-bottom: .2em;
+    border-bottom: solid 1px $color_gray_light_a;
+  }
+
+  div:target h4.journal-header {
+    border-bottom: double 4px $color_gray_light_a;
+  }
+
+  .journal-meta, .journal-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: .6em;
+  }
+
+  .journal-meta {
+    font-size: .75em;
+  }
+
+  .journal-actions {
+    .drdn-content {
+      top: 18px;
+    }
+
+    .drdn-items {
+      min-width: 160px;
+      padding: .2em;
+
+      > a {
+        padding: .4em .6em;
+      }
+
+      > a:hover {
+        background-color: $color_blue_light;
+        color: $color_white;
+      }
+    }
+  }
+
+  .journal-details {
+    margin-bottom: 1.5em;
+    color: $color_gray_dark;
+
+    a {
+      color: $color_blue_light;
+    }
+
+    a:hover {
+      color: $color_red;
+    }
+  }
+
+  .private-notes .journal-content {
+    padding-left: 4px;
+    border-left: 2px solid $color_red;
+  }
+
+  .update-info {
+    color: $color_gray_dark;
+    font-size: .9em;
+  }
+}
+
+/***** Query form *****/
+// Redmine 6.0 or later uses `div` instead of `table`
+div#filters-table {
+  width: auto;
+  max-width: calc(100% - 20em);
+}
+div.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 .8em;
+  margin-top: .4em;
+
+  .field {
+    width: 200px;
+  }
+
+  .operator select {
+    width: 120px;
+  }
+
+  .values {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+.query-columns ~ .buttons {
+  margin: 0;
+}
+.query-columns ~ .buttons > button {
+  display: block;
+  box-sizing: border-box;
+  width: 3em;
+  height: 1.8em;
+  margin: 0 0 1px 0;
+  padding: 0;
+  border: 0;
+  border-radius: .2em;
+  background-color: $color_green;
+  color: $color_white;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $color_green_dark;
+  }
+
+  > .icon-svg {
+    stroke: $color_white;
+  }
+}
+#list-definition > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4em .8em;
+  margin: .5em 0;
+
+  .field {
+    width: 160px;
+  }
+}
+
+/***** Activity *****/
+div#activity dt > .icon-svg, #search-results dt > .icon-svg {
+  margin-right: .2em;
+  stroke: $color_blue;
+}
+
+/***** Attachments *****/
+#existing-attachments .existing-attachment > .icon-svg,
+.attachments_fields .icon-svg {
+  margin-right: .2em;
+}
+svg.svg-loader {
+  animation: minimalflat2-spin 1s linear infinite;
+  transform-origin: center;
+}
+@keyframes minimalflat2-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+// The loading image is replaced by SVG
+#ajax-indicator:has(.icon-svg) span {
+  padding-left: 0;
+  background-image: none;
+}
+.attachments_fields .ajax-loading:has(.icon-svg) input.filename {
+  background-image: none;
+}
+
+/***** Wiki *****/
+div.wiki div.pre-wrapper {
+  position: relative;
+
+  .copy-pre-content-link {
+    display: none;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    padding: 2px 4px;
+    border-radius: .2em;
+    background-color: $color_white;
+    cursor: pointer;
+  }
+
+  &:hover .copy-pre-content-link {
+    display: block;
+  }
+}
+.markdown-alert {
+  margin: 1em 0;
+  padding-left: .8em;
+  border-left: 4px solid;
+}
+.markdown-alert-title {
+  font-weight: bold;
+
+  .icon-label {
+    margin-left: .2em;
+  }
+}
+@each $type, $color in (
+  note: $color_blue_dark,
+  tip: $color_green_dark,
+  important: $color_purple_dark,
+  warning: $color_orange_dark,
+  caution: $color_yellow_dark
+) {
+  .markdown-alert-#{$type} {
+    border-color: $color;
+
+    .markdown-alert-title {
+      color: $color;
+
+      .icon-svg {
+        stroke: $color;
+      }
+    }
+  }
+}
+div.wiki .contains-task-list {
+  padding-left: 0;
+  list-style-type: none;
+
+  .contains-task-list {
+    padding-left: 1.5em;
+  }
+
+  .task-list-item-checkbox {
+    height: 1em;
+    margin: 0 .5em 0 0;
+  }
+}
+
+/***** Projects *****/
+// The project link already has the icon of "My projects"
+#projects-index .header > span.my-project {
+  display: none;
+}
+
+/***** Calendar *****/
+// Redmine 5.1 or later uses the list instead of the table
+ul.cal {
+  display: grid;
+  grid-template-columns: 2rem repeat(7, minmax(0, 1fr));
+  margin: 0 0 6px 0;
+  padding: 0;
+  border: 1px solid $color_gray_light_a;
+  border-radius: .2em;
+  font-size: .8em;
+  list-style: none;
+
+  .calhead, .week-number {
+    padding: 4px;
+    background-color: $color_gray_light_b;
+    text-align: center;
+  }
+
+  .week-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .label-week, .abbr-day {
+    display: none;
+  }
+
+  .calbody {
+    min-height: 100px;
+    padding: 2px;
+    border: 1px solid $color_gray_light_a;
+    border-right: 0;
+    border-bottom: 0;
+
+    &.nwday {
+      background-color: $color_gray_light_c;
+    }
+
+    // `odd` is used in Redmine 5.1
+    &.other-month p.day-num, &.odd p.day-num {
+      color: $color_gray;
+    }
+
+    &.today {
+      background-color: $color_yellow_light;
+
+      p.day-num {
+        font-weight: bold;
+      }
+    }
+  }
+
+  p.day-num {
+    margin: 0 0 .5em 0;
+    font-size: 1.1em;
+    text-align: right;
+  }
+
+  div.issue > .icon-svg {
+    display: none;
+  }
+
+  .starting > a.issue:before {
+    @include iconbase();
+    @include icon($icon_arrow_right, $color_green);
+  }
+
+  .ending > a.issue:before {
+    @include iconbase();
+    @include icon($icon_arrow_left, $color_red);
+  }
+
+  .starting.ending > a.issue:before {
+    @include iconbase();
+    @include icon($icon_circle, $color_blue);
+  }
+}
+
+p.cal.legend .icon-label {
+  display: inline;
+}
+
+/***** Utilities *****/
+.inline-block {
+  display: inline-block;
+
+  + .badge {
+    margin-left: .4em;
+  }
+}

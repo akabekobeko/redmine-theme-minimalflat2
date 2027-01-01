@@ -1,6 +1,6 @@
 # minimalflat2
 
-![Redmine](https://img.shields.io/badge/Redmine-5.0.2-brightgreen)
+![Redmine](https://img.shields.io/badge/Redmine-6.1.7-brightgreen)
 
 簡素でフラットな外観の Redmine テーマです。
 
@@ -33,7 +33,7 @@
 ## インストール方法
 
 1. [release page](https://github.com/akabekobeko/redmine-theme-minimalflat2/releases) から最新版の ZIP ファイルをダウンロード
-2. ZIP ファイルを展開して Redmine ディレクトリ内の `public/themes/minimalflat2` へ配置
+2. ZIP ファイルを展開して Redmine ディレクトリ内の `themes/minimalflat2` へ配置 (Redmine 5.x 以前は `public/themes/minimalflat2`)
 3. Redmine 上部のメニューから**管理** - **設定** - **表示**を表示
 4. **テーマ**欄から **minimalflat2** を選択して設定を保存
 

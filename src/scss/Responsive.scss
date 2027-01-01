@@ -992,3 +992,66 @@
     margin-top: 2em;
   }
 }
+
+/***** Redmine 5.1 or later *****/
+@media screen and (max-width: 899px) {
+  // The magnifier of Redmine 6.0 or later is SVG
+  .search-magnifier:has(> .icon-svg) {
+    transform: none;
+  }
+
+  .flyout-menu .icon-svg {
+    stroke: $color_white;
+  }
+  .flyout-menu .search-magnifier .icon-svg {
+    stroke: $color_gray_dark;
+  }
+
+  #admin-menu a.icon:has(> .icon-svg) {
+    padding: .3em !important;
+  }
+
+  div#filters-table {
+    width: 100%;
+    max-width: 100%;
+
+    .values select {
+      max-width: 100%;
+    }
+  }
+
+  #sticky-issue-header {
+    top: 64px;
+  }
+  .controller-issues.action-show {
+    div.wiki a[name], #history div[id^="note-"], #history div[id^="change-"], #update {
+      scroll-margin-top: 114px;
+    }
+  }
+
+  ul.cal {
+    display: block;
+
+    .week-number {
+      display: block;
+      text-align: left;
+    }
+
+    .calhead {
+      display: none;
+    }
+
+    .label-week, .abbr-day {
+      display: inline;
+    }
+
+    .calbody {
+      min-height: 3.6em;
+      border-left: 0;
+    }
+
+    p.day-num {
+      text-align: left;
+    }
+  }
+}
